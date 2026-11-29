@@ -1,0 +1,292 @@
+.scene {
+  --glide: cubic-bezier(0.24, 0.08, 0.16, 1);
+  --settle: cubic-bezier(0.22, 0.65, 0.25, 1);
+  --exit: cubic-bezier(0.58, 0, 0.88, 0.57);
+}
+.deer,
+.head {
+  animation-duration: 24s;
+  animation-delay: -3s;
+  animation-iteration-count: infinite;
+}
+.deer {
+  transform-origin: 0 0;
+}
+.head {
+  transform-origin: 0px 36px;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.25, 1);
+}
+.bottom {
+  animation-name: peekBottom;
+}
+.bottom .head {
+  animation-name: tiltBottom;
+}
+@keyframes peekBottom {
+  0%,
+  4% {
+    transform: translate(139px, 533px) rotate(-8deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  8.3% {
+    transform: translate(139px, 328px) rotate(-8deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  10.8% {
+    transform: translate(139px, 339px) rotate(-8deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  16.8% {
+    transform: translate(139px, 339px) rotate(-8deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  20.8% {
+    transform: translate(143px, 332px) rotate(-6deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  23.7% {
+    transform: translate(143px, 332px) rotate(-6deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  25.2% {
+    transform: translate(144px, 328px) rotate(-6deg) scale(1.36);
+    animation-timing-function: var(--exit);
+  }
+  29.8%,
+  100% {
+    transform: translate(137px, 533px) rotate(-10deg) scale(1.36);
+    animation-timing-function: linear;
+  }
+}
+@keyframes tiltBottom {
+  0%,
+  5% {
+    transform: rotate(-5deg);
+  }
+  8.7% {
+    transform: rotate(-8deg);
+  }
+  10.5% {
+    transform: rotate(3deg);
+  }
+  12.5% {
+    transform: rotate(0deg);
+  }
+  16.8% {
+    transform: rotate(0deg);
+  }
+  20.9% {
+    transform: rotate(10deg);
+  }
+  23.5% {
+    transform: rotate(8deg);
+  }
+  25.4% {
+    transform: rotate(10deg);
+  }
+  28.9%,
+  100% {
+    transform: rotate(-5deg);
+  }
+}
+.left {
+  animation-name: peekLeft;
+}
+.left .head {
+  animation-name: tiltLeft;
+}
+@keyframes peekLeft {
+  0%,
+  33.5% {
+    transform: translate(-168px, 216px) rotate(62deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  37.2% {
+    transform: translate(-36px, 209px) rotate(62deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  39.1% {
+    transform: translate(-38px, 209px) rotate(62deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  40.7% {
+    transform: translate(-38px, 209px) rotate(62deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  44.1% {
+    transform: translate(57px, 198px) rotate(54deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  46.7% {
+    transform: translate(50px, 201px) rotate(54deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  51.2% {
+    transform: translate(50px, 201px) rotate(54deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  52.8% {
+    transform: translate(54px, 200px) rotate(52deg) scale(1.36);
+    animation-timing-function: var(--exit);
+  }
+  58%,
+  100% {
+    transform: translate(-168px, 219px) rotate(66deg) scale(1.36);
+    animation-timing-function: linear;
+  }
+}
+@keyframes tiltLeft {
+  0%,
+  34% {
+    transform: rotate(-9deg);
+  }
+  37.5% {
+    transform: rotate(-6deg);
+  }
+  39.7% {
+    transform: rotate(1deg);
+  }
+  41% {
+    transform: rotate(0deg);
+  }
+  44.2% {
+    transform: rotate(-6deg);
+  }
+  46.1% {
+    transform: rotate(3deg);
+  }
+  48% {
+    transform: rotate(1deg);
+  }
+  52% {
+    transform: rotate(-3deg);
+  }
+  54% {
+    transform: rotate(-6deg);
+  }
+  58%,
+  100% {
+    transform: rotate(-9deg);
+  }
+}
+.right {
+  animation-name: peekRight;
+}
+.right .head {
+  animation-name: tiltRight;
+}
+@keyframes peekRight {
+  0%,
+  64.8% {
+    transform: translate(774px, 255px) rotate(-64deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  69.5% {
+    transform: translate(542px, 231px) rotate(-57deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  72.1% {
+    transform: translate(550px, 235px) rotate(-57deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  75.5% {
+    transform: translate(550px, 235px) rotate(-57deg) scale(1.36);
+    animation-timing-function: var(--exit);
+  }
+  80.2% {
+    transform: translate(650px, 247px) rotate(-65deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  81.3% {
+    transform: translate(653px, 248px) rotate(-65deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  84.2% {
+    transform: translate(575px, 234px) rotate(-51deg) scale(1.36);
+    animation-timing-function: var(--settle);
+  }
+  86.4% {
+    transform: translate(580px, 237px) rotate(-51deg) scale(1.36);
+    animation-timing-function: var(--glide);
+  }
+  89.2% {
+    transform: translate(580px, 237px) rotate(-51deg) scale(1.36);
+    animation-timing-function: var(--exit);
+  }
+  94.6%,
+  100% {
+    transform: translate(774px, 255px) rotate(-65deg) scale(1.36);
+    animation-timing-function: linear;
+  }
+}
+@keyframes tiltRight {
+  0%,
+  65% {
+    transform: rotate(7deg);
+  }
+  69.8% {
+    transform: rotate(8deg);
+  }
+  71.7% {
+    transform: rotate(-3deg);
+  }
+  73.5% {
+    transform: rotate(0deg);
+  }
+  76% {
+    transform: rotate(0deg);
+  }
+  79.6% {
+    transform: rotate(9deg);
+  }
+  81.5% {
+    transform: rotate(7deg);
+  }
+  84.6% {
+    transform: rotate(-9deg);
+  }
+  86.6% {
+    transform: rotate(-5deg);
+  }
+  89.4% {
+    transform: rotate(-5deg);
+  }
+  94%,
+  100% {
+    transform: rotate(7deg);
+  }
+}
+
+.snow {
+  animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate(0, -14px);
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(var(--drift), 195px);
+  }
+  100% {
+    transform: translate(0, 414px);
+    opacity: 0;
+  }
+}
+
+.scene:has(input:checked) :is(.deer, .head, .snow) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deer,
+  .head,
+  .snow {
+    animation-play-state: paused;
+  }
+}

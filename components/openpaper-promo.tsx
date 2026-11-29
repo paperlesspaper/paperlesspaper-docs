@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { OpenPaperAdventScene } from "./openpaper-advent-scene";
 import { ArrowRightIcon } from "lucide-react";
 
 export function OpenPaperPromo() {
@@ -7,14 +7,7 @@ export function OpenPaperPromo() {
       aria-label="Support open source with OpenPaper"
       className="not-prose mt-6 shrink-0 overflow-hidden rounded-xl border border-fd-border bg-fd-card text-fd-card-foreground"
     >
-      <Image
-        src="/products/openpaper-l.jpg"
-        alt="OpenPaper L in a wooden frame displaying a colorful portrait"
-        width={800}
-        height={533}
-        sizes="(min-width: 1280px) 280px, (min-width: 768px) 640px, 100vw"
-        className="aspect-[3/2] w-full object-cover"
-      />
+      <OpenPaperAdventScene />
       <div className="space-y-3 p-4">
         <p className="text-sm font-semibold leading-snug">
           Get a frame. Support open source.
