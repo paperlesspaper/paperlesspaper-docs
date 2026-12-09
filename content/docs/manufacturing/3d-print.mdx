@@ -135,8 +135,19 @@ With the back edge seated, lower the front edge toward the bed. Let the magnet p
 <IllustratedStep
   number={8}
   title="Check both rear corners"
-  image="/manufacturing/p2s/check-rear-corners.webp"
-  alt="Close-up of a rear corner seated flat against the bed beside its guide."
+  slides={[
+    {
+      image: "/manufacturing/p2s/check-rear-corners.webp",
+      alt: "The rear corner sits flat on the bed beside its guide.",
+      caption: "Check for this flush fit at both rear corners.",
+    },
+    {
+      image: "/manufacturing/p2s/rear-corner-on-guide.webp",
+      alt: "The rear corner rests on top of the guide, leaving a gap under the plate.",
+      caption: "Incorrect fit. If either corner rests on a guide, lift the plate and seat it again.",
+      incorrect: true,
+    },
+  ]}
 >
 
 Look along the plate at the back left and back right. Both corners should sit flat against the bed. If you see a gap or a corner sitting on a guide, lift the plate and repeat the angled insertion.

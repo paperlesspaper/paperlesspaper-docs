@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { StepPhoto, type StepImage } from "./step-photo";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import styles from "./illustrated-step.module.css";
 
-export type StepSlide = { image: string; alt: string; caption: string };
+export type StepSlide = StepImage & { caption: string };
 
 export function StepGallery({ slides, title }: { slides: StepSlide[]; title: string }) {
   const track = useRef<HTMLDivElement>(null);
@@ -27,11 +27,8 @@ export function StepGallery({ slides, title }: { slides: StepSlide[]; title: str
           setActive(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
         }}
       >
-        {slides.map(({ image, alt }, index) => (
-          <a key={image} className={styles.photo} href={image} tabIndex={active === index ? 0 : -1}
-            aria-label={`Enlarge illustration: ${alt}`}>
-            <Image src={image} alt={alt} width={800} height={800} sizes="(max-width: 600px) 100vw, 360px" />
-          </a>
+        {slides.map(({ image, alt, incorrect }, index) => (
+          <StepPhoto key={image} image={image} alt={alt} incorrect={incorrect} tabIndex={active === index ? 0 : -1} />
         ))}
       </div>
       <div className={styles.controls}>
