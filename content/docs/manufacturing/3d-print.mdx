@@ -3,6 +3,9 @@ title: 3D Printing
 description: Print and finish the spacers and battery parts.
 ---
 
+import { PrintedPart } from "@/components/printed-part";
+import { IllustratedStep } from "@/components/illustrated-step";
+
 We use black [PETG-HF](https://eu.store.bambulab.com/de/products/petg-hf). PLA is fine for quick test prints, but PETG is the better choice for finished devices.
 
 ![3D printed parts](./IMG_5980-Bearbeitet.jpg)
@@ -20,23 +23,216 @@ Use the profile included with the model when there is one. The current OpenPaper
 
 ## Parts
 
-- upper spacer
-- USB-C/lower spacer
-- battery compartment
-- flat battery cover
-- battery-cover latch
+### OpenPaper 7
 
-Let the build plate cool before removing the parts. Remove all support material from the battery compartment, latch, hooks, spacers, and cable openings. Test the cover before gluing it.
+<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+
+<PrintedPart name="Upper spacer" image="/manufacturing/parts/openpaper-7/upper-spacer.webp" alt="Long rail with short hooked ends and a small upright tab.">
+  Fits along the top edge of the display assembly to maintain clearance behind the panel.
+</PrintedPart>
+
+<PrintedPart name="Lower spacer with USB-C support" image="/manufacturing/parts/openpaper-7/usb-spacer.webp" alt="Lower rail with a rectangular USB opening near one end.">
+  Fits along the bottom edge. Align the opening in the rail with the USB-C connector.
+</PrintedPart>
+
+<PrintedPart name="Battery compartment" image="/manufacturing/parts/openpaper-7/battery-compartment.webp" alt="Rectangular open frame with projecting mounting tabs.">
+  Forms the opening for the four-AAA battery holder and receives the removable cover.
+</PrintedPart>
+
+<PrintedPart name="Battery cover" image="/manufacturing/parts/openpaper-7/battery-cover.webp" alt="Flat rectangular lid with retaining tabs and a recess for the latch.">
+  Closes the battery compartment. Fit the separately printed latch before installing the cover.
+</PrintedPart>
+
+<PrintedPart name="Battery-cover latch" image="/manufacturing/parts/openpaper-7/cover-latch.webp" alt="Small upright clip with a flexible arm.">
+  Glues into the cover and clips it into the battery compartment.
+</PrintedPart>
+
+</div>
+
+### OpenPaper L
+
+<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+
+<PrintedPart name="Corner spacer" image="/manufacturing/parts/openpaper-l/corner-spacer.webp" alt="Compact upright spacer with a triangular corner profile.">
+  Print four per OpenPaper L. Press them into the sockets shown in [Display and PCB](/manufacturing/pcb-montage) to support the PCB against the backplane.
+</PrintedPart>
+
+<PrintedPart name="USB-C support" image="/manufacturing/parts/openpaper-l/usb-holder.webp" alt="Short oval collar on a flanged base.">
+  Supports the USB-C opening in the backplane. This is a separate print on the L frame.
+</PrintedPart>
+
+<PrintedPart name="Battery compartment" image="/manufacturing/parts/openpaper-l/battery-compartment.webp" alt="Open rectangular frame with mounting feet at the corners.">
+  Surrounds the four-AA battery holder and provides the seat for the L cover.
+</PrintedPart>
+
+<PrintedPart name="Battery cover" image="/manufacturing/parts/openpaper-l/battery-cover.webp" alt="Square cover with a smiley face and locating tabs.">
+  Closes the L battery compartment. Fit the latch before installing the cover.
+</PrintedPart>
+
+<PrintedPart name="Battery-cover latch" image="/manufacturing/parts/openpaper-l/cover-latch.webp" alt="Small spring clip with two arms and a flat mounting face.">
+  The flexible arm catches in the compartment and releases the cover when pressed.
+</PrintedPart>
+
+</div>
+
+## How to empty the Bambu Lab P2S
+
+<IllustratedStep
+  number={1}
+  title="Open the door and let the plate cool"
+  image="/manufacturing/p2s/open-door.webp"
+  alt="The P2S door is open and the finished prints are still on the plate."
+>
+
+Once the print finishes, open the printer door. Leave the build plate in place until it has cooled. The parts release more easily from a cool plate.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={2}
+  title="Lift the plate before pulling it out"
+  slides={[
+    {
+      image: "/manufacturing/p2s/finger-under-front-tab.webp",
+      alt: "The plate lies flat. A fingertip reaches under the front tab beside an upward arrow.",
+      caption: "With the plate still flat, slip a fingertip under the front tab.",
+    },
+    {
+      image: "/manufacturing/p2s/lift-front-edge.webp",
+      alt: "Viewed through the open door, both front corners are raised together while the rear edge rests on the bed.",
+      caption: "Lift the front edge. The rear edge stays on the magnetic bed.",
+    },
+  ]}
+>
+
+Face the open door and slip a fingertip under the tab on the edge closest to you. Lift the tab so the front of the plate tilts up while the back edge stays in contact with the bed. Once the magnetic hold releases, pull the plate out through the door.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={3}
+  title="Flex the plate to release the parts"
+  image="/manufacturing/p2s/flex-plate.webp"
+  alt="Hands bend the plate slightly above the work surface as the spacers come loose."
+>
+
+Hold opposite edges over the work surface. Gently bend the plate from side to side, then from front to back. Let the loose parts drop onto the work surface.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={4}
+  title="Lift any part that still sticks"
+  image="/manufacturing/p2s/loosen-part.webp"
+  alt="A thumbnail catches the edge of a black spacer on the cooled plate."
+>
+
+If a part stays on the plate after flexing, ease a fingernail under one edge and gently lift it off.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={5}
+  title="Peel off the front filament strip"
+  image="/manufacturing/p2s/peel-strip.webp"
+  alt="A fingertip peels the thin black filament line from the front of the plate."
+>
+
+Lift one end of the thin strip along the front edge and peel it away. Clear any remaining plastic from the print surface. Check the underside and the magnetic bed for scraps before refitting the plate.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={6}
+  title="Slide the plate in at an angle and let it snap down"
+  slides={[
+    {
+      image: "/manufacturing/p2s/insert-at-angle.webp",
+      alt: "The back of the plate is seated while the front is still raised.",
+      caption: "Slide the back edge up to the guides with the front raised.",
+    },
+    {
+      image: "/manufacturing/p2s/front-halfway-down.webp",
+      alt: "The rear edge rests against the guides at the back of the bed. A hand supports the front edge halfway down.",
+      caption: "Keep the back edge against the rear guides as you slowly lower the front.",
+    },
+    {
+      image: "/manufacturing/p2s/snap-down.webp",
+      alt: "The empty plate lies flat on the magnetic bed.",
+      caption: "Let the magnet pull the plate flat.",
+    },
+  ]}
+>
+
+Hold the **front edge up** and slide the **back edge in first**, all the way to the rear guides. Once the back edge is seated, slowly lower the front and let the magnet snap the plate into place.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={7}
+  title="Check both rear corners"
+  image="/manufacturing/p2s/rear-corner-on-guide.webp"
+  alt="The rear corner rests on top of the guide, leaving a gap under the plate."
+  incorrect
+>
+
+Look along the plate at the back left and back right. Both corners should sit flat against the bed. If you see a gap or a corner sitting on a guide, lift the plate and repeat the angled insertion.
+
+</IllustratedStep>
+
+<IllustratedStep
+  number={8}
+  title="Put the parts in the collection box"
+  image="/manufacturing/p2s/collect-parts.webp"
+  alt="A hand places a finished spacer in the box beside the printer."
+>
+
+Gather the printed parts from the work surface and place them in the box next to the printer.
+
+</IllustratedStep>
+
+## Finish the printed parts
+
+Remove all support material from the battery compartment, latch, hooks, spacers, and cable openings. Test the cover before gluing it.
 
 ## Glue the battery cover
 
 Use waterproof cyanoacrylate super glue, not spray adhesive. Work over a piece of cardboard and follow the safety instructions on the glue.
 
-![Lots of parts](./IMG_7602.jpeg)
+<IllustratedStep number={1} title="Lay out the covers">
 
-1. Lay out 10–20 covers.
-2. Put a small amount of glue on each cover.
-3. Insert the latch and press it down.
-4. Press it again after about 2 minutes if needed.
-5. Leave it for at least 5 minutes.
-6. Check that the latch holds and no glue came out at the sides.
+Arrange 10–20 battery covers on the cardboard with the latch recesses facing up. For OpenPaper L, set out the matching gluing fixture and a screw clamp.
+
+</IllustratedStep>
+
+<IllustratedStep number={2} title="Apply the glue">
+
+Place a small drop of glue in the latch recess of each cover.
+
+</IllustratedStep>
+
+<IllustratedStep number={3} title="Fit the latch">
+
+Insert a latch into each recess and press it into place.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Check the latch position">
+
+On **OpenPaper L**, check that each latch sits squarely in its recess, then load the covers with their latches into the gluing fixture. On **OpenPaper 7**, check again after about 2 minutes and press down any latch that has lifted.
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Leave the covers to set">
+
+**OpenPaper L:** Use the screw clamp to press the batch together in the fixture. Leave it clamped for about **30 minutes** before releasing the covers.
+
+**OpenPaper 7:** Leave the covers undisturbed for at least 5 minutes.
+
+</IllustratedStep>
+
+<IllustratedStep number={6} title="Inspect each cover">
+
+Check that the latch holds and that no glue has squeezed out around the edges.
+
+</IllustratedStep>

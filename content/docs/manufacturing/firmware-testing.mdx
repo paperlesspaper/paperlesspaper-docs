@@ -3,6 +3,8 @@ title: Flash and Test
 description: Flash the firmware, run the hardware test, and add the device label.
 ---
 
+import { IllustratedStep } from "@/components/illustrated-step";
+
 ## What you need
 
 - deployment tablet
@@ -11,42 +13,68 @@ description: Flash the firmware, run the hardware test, and add the device label
 - relay flash cable
 - label printer
 
-Do not plug USB devices into the charging-only port on the hub.
+## Connect the first module
 
-## First device
+<IllustratedStep number={1} title="Prepare the deployment station">
 
-1. Connect the label printer and switch it on.
-2. Connect the flash cable and one PCB.
-3. Put the PCB into boot mode:
-   - hold the small `Boot` button
-   - press the large `Reset` button once
-   - keep holding `Boot` for another second, then release it
-4. Open Firmware Deployment on the tablet. The serial ports should appear in the log.
-5. Check that the tablet's deployment Wi-Fi hotspot is active.
-6. Connect the PCB and display over USB-C.
-7. Choose the correct device model and start deployment.
-8. Wait for flashing and the hardware test to finish.
-9. Put the printed label on the PCB.
-10. Disconnect the device.
+Switch on the label printer. Open Firmware Deployment on the tablet and check that its deployment Wi-Fi hotspot is active. Use a data port on the USB hub. The charging-only port cannot carry deployment data.
 
-The next devices normally start flashing as soon as they are connected.
+At the prewired OpenPaper L station, the data cable and network label printer are already connected.
 
-## Quick check
+</IllustratedStep>
 
-- the selected model matches the display and PCB
-- flashing finishes without an error
-- the test image is complete and correctly rotated
-- colors and refresh work
-- USB-C, buttons, and battery power work
-- the label belongs to this device
+<IllustratedStep number={2} title="Connect the module in boot mode">
 
-<Callout type="warn" title="Check the model before flashing">
-  It is possible to flash the wrong firmware onto a similar-looking board. A
-  successful flash alone does not mean the device is correct.
-</Callout>
+**OpenPaper 7:** Connect the flash cable to the PCB. Hold the small `BOOT` button, press and release the large `RESET` button, then release `BOOT` after another second. Connect the assembled module over USB-C.
+
+**OpenPaper L:** Hold the small `BOOT` button while plugging in the USB-C data cable, then release it. If USB-C is already connected, hold `BOOT`, press and release the large `RESET` button once, then release `BOOT`.
+
+</IllustratedStep>
+
+## Deploy and label
+
+<IllustratedStep number={3} title="Select the model and start deployment">
+
+Check that the module’s serial port appears in the log. Match the model on the tablet to both the PCB and the display on the bench. Similar-looking boards can accept the wrong firmware. Tap **Start Deploy** for the first module.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Check the hardware test results">
+
+Wait for firmware installation and the hardware test to finish. Check that flashing completed without errors, the test image is complete and correctly rotated, and the colors and refresh work. Confirm that USB-C, the buttons, and battery power work.
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Apply the device label">
+
+Check that the printed label belongs to the module on the bench, then attach it to the PCB. Keep the OpenPaper L module connected while its shipping graphic is loading.
+
+</IllustratedStep>
+
+<IllustratedStep number={6} title="Finish the OpenPaper L run">
+
+Wait until the PCB LED stops blinking, even if the label has already printed. Check that the shipping graphic is fully drawn, then disconnect USB-C.
+
+For the next OpenPaper L module in the same batch, connect it in boot mode. Deployment starts automatically.
+
+</IllustratedStep>
+
+## Store tested modules before framing
+
+<IllustratedStep number={7} title="Protect modules waiting for frames">
+
+Store **OpenPaper 7** modules individually.
+
+Lay **OpenPaper L** modules flat in a tray or on a shelf with a sheet of foam between every pair. Start a new stack before adding a twenty-first module.
+
+</IllustratedStep>
+
+## If the OpenPaper L run needs attention
+
+- **Missing or damaged label:** Use **Reprint** while the matching module is still selected.
+- **Red test result:** Set the module aside for inspection and continue the batch with another unit.
+- **Unresponsive deployment app:** Tap **Reset and restart now**. If the app is still unresponsive, restart the tablet.
 
 ## EMC / EMV test
 
 All our devices are lab tested for EMV and EMC compliance for CE marking.
-
-![Measurement antenna pointed at an OpenPaper device during EMC testing](./emc-test-device.jpeg)

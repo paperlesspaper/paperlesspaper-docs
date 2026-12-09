@@ -1,48 +1,38 @@
 ---
 title: Device Assembly
-description: Put the battery holder, display, passepartout, spacers, and backplane into the frame.
+description: Center the tested display in the passepartout, fit it into the frame, and close the back.
 ---
 
-Work on a clean, soft surface and wear clean gloves. Keep the display film on until the last possible moment.
+import { IllustratedStep } from "@/components/illustrated-step";
+import matDetail from "./IMG_0466.jpeg";
 
-<Callout type="warn" title="The display breaks easily">
-  Do not bend the panel or flex cable, and never press on the active display
-  area.
-</Callout>
+Start with the [display and PCB module](/manufacturing/pcb-montage) assembled and [tested](/manufacturing/firmware-testing). The alignment lines should be visible on the display. Set out the matching frame kit and the battery cover with its latch fitted. Work on a clean, padded surface with clean gloves.
 
-## Battery holder
+<IllustratedStep number={1} title="Center the display on the passepartout" image={matDetail.src} alt="Close-up of the cut edge of the white passepartout.">
 
-1. Put about 2 cm of heat-shrink tubing over each wire.
-2. Solder red to red and black to black.
-3. Move the tubing over the joints and shrink it.
-4. Check that no bare wire or solder is visible.
-5. Set the switch to `ON`.
-6. Add the double-sided adhesive pad.
+Lay the frame face down. Lift out the back and passepartout, leaving the glass seated. Clean the glass and inner frame edges. Check the mat for marks, damaged edges, or loose fibers.
 
-Some production holders have the switch cut off after it is set to `ON`. Only do this when the current hardware version calls for it.
+Remove the mounting tape liners and then the protective film from the display. On **OpenPaper L**, peel all four red liners. Use the alignment lines on the display to center the mat opening. Check for an even border on all sides before pressing gently over the adhesive. On the L, press at the four wings. See [Passepartout](/manufacturing/passepartout).
 
-## Connect the parts
+</IllustratedStep>
 
-1. Prepare the [display and PCB](/manufacturing/pcb-montage).
-2. Plug in the battery holder and display cable.
-3. Fit the USB-C support, spacers, and battery compartment.
-4. Keep cables away from the frame clips and backplane edges.
+<IllustratedStep number={2} title="Seat the module and inspect the glass" image="/manufacturing/assembly/openpaper-l/frame-layers.webp" alt="OpenPaper L frame cross-section showing glass, mat, display, PCB, spacers, and laser-cut back.">
 
-## Add the passepartout
+Use a blower to remove dust from the display face and the inside of the glass. Lower the mat and display into the frame with the mat facing the glass and the PCB facing you. On **OpenPaper L**, fit the outer spacer ring around the mat assembly.
 
-1. Clean the display edges and passepartout.
-2. Add two strips of red tape to the top and bottom of the PCB.
-3. Use the alignment lines on the display to center the passepartout.
-4. Press only on the taped areas.
+On **OpenPaper 7**, [fit the rails and battery housing](/manufacturing/pcb-montage#fit-the-printed-parts-once-the-module-is-in-the-frame) now, while the PCB is accessible.
 
-## Close the frame
+Lay the laser-cut back in place. Support it with your hand and turn the frame over. Check for dust, fingerprints, visible tape, and an uneven border. If a speck is visible, lift the assembly out and clean the glass before closing the clips.
 
-1. Take the frame apart and clean both sides of the glass.
-2. Put in the glass.
-3. Add the display, PCB, and passepartout as one module.
-4. Add the spacers.
-5. Put on the backplane without trapping a cable.
-6. Close all spring clips or turn buttons. They should sit straight.
-7. Add the battery cover.
+</IllustratedStep>
 
-Before moving on, check the front for dust, fingerprints, uneven borders, or visible tape. Nothing inside the frame should move when you gently turn it over.
+<IllustratedStep number={3} title="Close the frame and fit the cover" slides={[
+  { image: "/manufacturing/assembly/openpaper-l/finished-front.webp", alt: "Finished OpenPaper L viewed from the front", caption: "Front · Check the border on all four sides." },
+  { image: "/manufacturing/assembly/openpaper-l/finished-back.webp", alt: "Rear view of an OpenPaper L frame showing the battery opening and controls", caption: "Back · Check the openings before fitting the battery cover." },
+]}>
+
+Turn the frame face down again. Check that the back sits flat and that its cutouts line up with the battery housing, USB-C port, and button. Rotate each retaining clip fully onto the back. Fit the battery cover and check that the latch catches.
+
+For **OpenPaper L**, leave the battery compartment empty and the tested shipping graphic on screen. Fit the cardboard corner protectors before moving the frame to storage or [packaging](/manufacturing/packaging).
+
+</IllustratedStep>

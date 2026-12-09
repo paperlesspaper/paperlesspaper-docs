@@ -1,22 +1,64 @@
 ---
 title: Display and PCB
-description: Glue the PCB to the display and connect the display cable.
+description: Bond the display to the PCB, connect the flex cable, and fit the printed parts for OpenPaper 7 and OpenPaper L.
 ---
 
-Use the matching alignment fixture. The OpenPaper 7 fixture is in the [hardware repository](https://github.com/paperlesspaper/paperlesspaper-hardware/blob/main/paper7/paper7-display-appliance-fixture.f3z).
+import { IllustratedStep } from "@/components/illustrated-step";
 
-1. Put the display face-down in the fixture. Check the connector direction.
-2. Add the pull tab. Keep it away from the red corner of the display tape.
-3. Add two adhesive strips with a small overhang.
-4. Remove the liners and lower the PCB into the fixture.
-5. Press the PCB down lightly.
-6. Push the flex cable straight into the connector.
-7. Check that the alignment marks form one straight line.
-8. Fold the connector lock down.
+Use the fixture and adhesive layout for the model on your bench. The pull-strip and PCB diagrams show OpenPaper L.
 
-<Callout type="warn" title="Be gentle">
-  Do not press on the active display area or bend the flex cable. Store finished
-  modules separately instead of stacking them.
-</Callout>
+<IllustratedStep number={1} title="Set out the matching parts" slides={[
+  { image: "/manufacturing/parts/openpaper-7/usb-spacer.webp", alt: "OpenPaper 7 lower spacer rail with USB-C opening", caption: "OpenPaper 7 · The USB-C opening is in the lower rail." },
+  { image: "/manufacturing/parts/openpaper-l/usb-holder.webp", alt: "Separate OpenPaper L USB-C support", caption: "OpenPaper L · The USB-C support is a separate part." },
+]}>
 
-Before moving on, check that the PCB is straight, the connector is locked, the pull tab is reachable, and no tape sticks into the visible area.
+Work on a clean, padded surface with clean gloves. Set out the display, PCB, alignment fixture, and [printed parts](/manufacturing/3d-print#parts). Check that the battery housing and cover hooks are free of print supports and that the [cover latch](/manufacturing/3d-print#glue-the-battery-cover) has bonded.
+
+- **OpenPaper 7** uses a 7.3-inch display, holders for four AAA batteries, and upper and lower spacer rails. Use the [OpenPaper 7 alignment fixture](https://github.com/paperlesspaper/paperlesspaper-hardware/blob/main/paper7/paper7-display-appliance-fixture.f3z).
+- **OpenPaper L** uses a 13.3-inch display, holders for four AA batteries, four press-fit spacers, and a separate USB-C support. If the PCB still has its production rails, snap them off before fitting the display. Keep the four mounting wings, two on each side.
+
+</IllustratedStep>
+
+<IllustratedStep number={2} title="Position the pull strips" image="/manufacturing/assembly/openpaper-l/pull-tabs.webp" alt="OpenPaper L, reflective side up in portrait orientation. Two horizontal strips extend past the right edge. The orange flex cable exits at the bottom.">
+
+**OpenPaper L:** Place the display in its fixture in portrait orientation, reflective back facing up, with the orange flex cable free at the bottom. Apply one strip parallel to the top edge and one parallel to the bottom edge. Leave both pull ends projecting on the **right**, as viewed from the back in the diagram.
+
+**OpenPaper 7:** Lay the display face down in the 7.3-inch fixture and check the flex cable direction. Check the tab position for this model before peeling the liners. Keep the free end clear of the red corner of the display tape and within reach once the PCB is fitted. Add the two adhesive strips with a small overhang.
+
+Keep the protective film on the display front. Smooth each strip flat. If a strip wrinkles, replace it before bonding the PCB.
+
+</IllustratedStep>
+
+<IllustratedStep number={3} title="Bond the PCB and connect the flex cable" slides={[
+  { image: "/manufacturing/assembly/openpaper-l/open-connector.webp", alt: "Connector latch pivoting upward", caption: "Lift the connector latch." },
+  { image: "/manufacturing/assembly/openpaper-l/insert-flex.webp", alt: "Orange flex cable sliding into the open connector", caption: "Slide the cable in straight. Its alignment line must be parallel to the connector edge." },
+  { image: "/manufacturing/assembly/openpaper-l/close-connector.webp", alt: "Closed latch holding the flex cable in place", caption: "Hold the cable in position and lower the latch." },
+]}>
+
+Peel the liners from the strips, align the PCB in the fixture, and lower it squarely onto the adhesive. Press lightly along the bonded areas. Support the glass evenly and keep pressure off the active display area.
+
+Open the connector latch. Slide the flex cable in until its printed line reaches the connector edge. Check that the line is parallel to the edge, then close the latch. The cable should lie free of tension and folds.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Fit the OpenPaper L spacers and housings" image="/manufacturing/assembly/openpaper-l/pcb-fittings.webp" alt="OpenPaper L PCB with four numbered spacer sockets, USB-C at upper left, and the AA battery housing at upper right.">
+
+With the flex connector at the bottom, press the four spacers into the numbered sockets: upper left, center, lower left, and lower right. Press the battery housing over the AA contacts at the upper right. Fit the USB-C support over the port at the upper left. These parts press into the PCB by hand. Check that the flex cable is clear.
+
+**OpenPaper 7:** Set the two rails and the battery housing aside for [fitting in the frame](#openpaper-7).
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Apply tape to the four OpenPaper L wings" image="/manufacturing/assembly/openpaper-l/wing-tape.webp" alt="Front of the OpenPaper L display with one piece of red-backed tape on each of the four side wings.">
+
+Turn the L module so the matte display front faces up. Cut four **30 mm** pieces of red-backed double-sided tape. Apply one to the front of each PCB wing, two on the left and two on the right. Leave the red liners on until you are ready to attach the passepartout.
+
+</IllustratedStep>
+
+Check that the PCB is straight, the pull ends are accessible, the flex connector is locked, and no tape is visible from the front. [Flash and test the module](/manufacturing/firmware-testing) before fitting it into the [frame](/manufacturing/assembly).
+
+## OpenPaper 7
+
+### Fit the printed parts once the module is in the frame
+
+With the module seated and the PCB facing you, fit the upper spacer rail along the top edge. Fit the lower rail with its opening over the USB-C port. Seat the printed battery housing around the AAA holders. Check that the flex cable is clear of the rails before laying the back in place.
