@@ -1,4 +1,5 @@
 import { StepPhoto, type StepImage } from "./step-photo";
+import { ImageIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StepGallery, type StepSlide } from "./step-gallery";
 import styles from "./illustrated-step.module.css";
@@ -9,6 +10,7 @@ type IllustratedStepProps = {
   children: ReactNode;
 } & (
   | (StepImage & { slides?: never })
+  | { image?: never; alt?: never; slides?: never; incorrect?: never }
   | { slides: [StepSlide, StepSlide, ...StepSlide[]]; image?: never; alt?: never; incorrect?: never }
 );
 
@@ -22,8 +24,12 @@ export function IllustratedStep({ number, title, image, alt, incorrect, slides, 
         </h3>
         {slides ? (
           <StepGallery slides={slides} title={title} />
-        ) : (
+        ) : image !== undefined ? (
           <StepPhoto image={image} alt={alt} incorrect={incorrect} />
+        ) : (
+          <div className={styles.placeholder} role="img" aria-label="Step photo coming soon">
+            <ImageIcon size={34} strokeWidth={1.4} aria-hidden="true" />
+          </div>
         )}
         <div className={styles.instructions}>{children}</div>
       </div>

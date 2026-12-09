@@ -3,6 +3,7 @@ title: 3D Printing
 description: Print and finish the spacers and battery parts.
 ---
 
+import { PrintedPart } from "@/components/printed-part";
 import { IllustratedStep } from "@/components/illustrated-step";
 
 We use black [PETG-HF](https://eu.store.bambulab.com/de/products/petg-hf). PLA is fine for quick test prints, but PETG is the better choice for finished devices.
@@ -22,11 +23,57 @@ Use the profile included with the model when there is one. The current OpenPaper
 
 ## Parts
 
-- upper spacer
-- USB-C/lower spacer
-- battery compartment
-- flat battery cover
-- battery-cover latch
+### OpenPaper 7
+
+<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+
+<PrintedPart name="Upper spacer" image="/manufacturing/parts/openpaper-7/upper-spacer.webp" alt="Long rail with short hooked ends and a small upright tab.">
+  Fits along the top edge of the display assembly to maintain clearance behind the panel.
+</PrintedPart>
+
+<PrintedPart name="Lower spacer with USB-C support" image="/manufacturing/parts/openpaper-7/usb-spacer.webp" alt="Lower rail with a rectangular USB opening near one end.">
+  Fits along the bottom edge. Align the opening in the rail with the USB-C connector.
+</PrintedPart>
+
+<PrintedPart name="Battery compartment" image="/manufacturing/parts/openpaper-7/battery-compartment.webp" alt="Rectangular open frame with projecting mounting tabs.">
+  Forms the opening for the four-AAA battery holder and receives the removable cover.
+</PrintedPart>
+
+<PrintedPart name="Battery cover" image="/manufacturing/parts/openpaper-7/battery-cover.webp" alt="Flat rectangular lid with retaining tabs and a recess for the latch.">
+  Closes the battery compartment. Fit the separately printed latch before installing the cover.
+</PrintedPart>
+
+<PrintedPart name="Battery-cover latch" image="/manufacturing/parts/openpaper-7/cover-latch.webp" alt="Small upright clip with a flexible arm.">
+  Glues into the cover and clips it into the battery compartment.
+</PrintedPart>
+
+</div>
+
+### OpenPaper L
+
+<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+
+<PrintedPart name="Corner spacer" image="/manufacturing/parts/openpaper-l/corner-spacer.webp" alt="Compact upright spacer with a triangular corner profile.">
+  Fits at a corner of the assembly to maintain clearance between the display and backplane.
+</PrintedPart>
+
+<PrintedPart name="USB-C support" image="/manufacturing/parts/openpaper-l/usb-holder.webp" alt="Short oval collar on a flanged base.">
+  Supports the USB-C opening in the backplane. This is a separate print on the L frame.
+</PrintedPart>
+
+<PrintedPart name="Battery compartment" image="/manufacturing/parts/openpaper-l/battery-compartment.webp" alt="Open rectangular frame with mounting feet at the corners.">
+  Surrounds the four-AA battery holder and provides the seat for the L cover.
+</PrintedPart>
+
+<PrintedPart name="Battery cover" image="/manufacturing/parts/openpaper-l/battery-cover.webp" alt="Square cover with a smiley face and locating tabs.">
+  Closes the L battery compartment. Fit the latch before installing the cover.
+</PrintedPart>
+
+<PrintedPart name="Battery-cover latch" image="/manufacturing/parts/openpaper-l/cover-latch.webp" alt="Small spring clip with two arms and a flat mounting face.">
+  The flexible arm catches in the compartment and releases the cover when pressed.
+</PrintedPart>
+
+</div>
 
 ## How to empty the Bambu Lab P2S
 
@@ -152,11 +199,38 @@ Remove all support material from the battery compartment, latch, hooks, spacers,
 
 Use waterproof cyanoacrylate super glue, not spray adhesive. Work over a piece of cardboard and follow the safety instructions on the glue.
 
-![Lots of parts](./IMG_7602.jpeg)
+<IllustratedStep number={1} title="Lay out the covers">
 
-1. Lay out 10–20 covers.
-2. Put a small amount of glue on each cover.
-3. Insert the latch and press it down.
-4. Press it again after about 2 minutes if needed.
-5. Leave it for at least 5 minutes.
-6. Check that the latch holds and no glue came out at the sides.
+Arrange 10–20 battery covers on the cardboard with the latch recesses facing up.
+
+</IllustratedStep>
+
+<IllustratedStep number={2} title="Apply the glue">
+
+Place a small drop of glue in the latch recess of each cover.
+
+</IllustratedStep>
+
+<IllustratedStep number={3} title="Fit the latch">
+
+Insert a latch into each recess and press it into place.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Check the latch position">
+
+After about 2 minutes, press the latch down again if it has lifted.
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Leave the covers to set">
+
+Leave the covers undisturbed for at least 5 minutes.
+
+</IllustratedStep>
+
+<IllustratedStep number={6} title="Inspect each cover">
+
+Check that the latch holds and that no glue has squeezed out around the edges.
+
+</IllustratedStep>
