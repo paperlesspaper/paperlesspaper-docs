@@ -35,12 +35,11 @@ export function StepGallery({ slides, title }: { slides: StepSlide[]; title: str
         <button type="button" aria-label="Previous image" aria-controls={id} disabled={active === 0} onClick={() => show(active - 1)}>
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
-        <span aria-live="polite" aria-atomic="true">Image {active + 1} of {slides.length}</span>
+        <span aria-live="polite" aria-atomic="true">{slides[active].caption}</span>
         <button type="button" aria-label="Next image" aria-controls={id} disabled={active === slides.length - 1} onClick={() => show(active + 1)}>
           <ChevronRight size={20} aria-hidden="true" />
         </button>
       </div>
-      <p className={styles.caption}>{slides[active].caption}</p>
     </div>
   );
 }
