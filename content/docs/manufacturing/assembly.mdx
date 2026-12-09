@@ -1,48 +1,63 @@
 ---
 title: Device Assembly
-description: Put the battery holder, display, passepartout, spacers, and backplane into the frame.
+description: Assemble the OpenPaper 7 and OpenPaper L display, PCB, and printed parts in the frame.
 ---
 
-Work on a clean, soft surface and wear clean gloves. Keep the display film on until the last possible moment.
+import { IllustratedStep } from "@/components/illustrated-step";
 
-<Callout type="warn" title="The display breaks easily">
-  Do not bend the panel or flex cable, and never press on the active display
-  area.
-</Callout>
+Use the same assembly sequence for both models. Select the matching parts and check the pull-tab orientation for the model on the bench before bonding the PCB to the display.
 
-## Battery holder
+<IllustratedStep number={1} title="Set out the matching parts">
 
-1. Put about 2 cm of heat-shrink tubing over each wire.
-2. Solder red to red and black to black.
-3. Move the tubing over the joints and shrink it.
-4. Check that no bare wire or solder is visible.
-5. Set the switch to `ON`.
-6. Add the double-sided adhesive pad.
+Work on a clean, padded surface and wear clean gloves. Set out the frame, glass, passepartout, display, assembled PCB, backplane, and [printed parts](/manufacturing/3d-print#parts) for one model. Have the battery cover ready with its latch fitted.
 
-Some production holders have the switch cut off after it is set to `ON`. Only do this when the current hardware version calls for it.
+- **OpenPaper 7:** Use the 7.3-inch display, the PCB with AAA holders, and the upper and lower spacer rails.
+- **OpenPaper L:** Use the 13.3-inch display, the PCB with AA holders, the corner spacers, and the separate USB-C support.
 
-## Connect the parts
+</IllustratedStep>
 
-1. Prepare the [display and PCB](/manufacturing/pcb-montage).
-2. Plug in the battery holder and display cable.
-3. Fit the USB-C support, spacers, and battery compartment.
-4. Keep cables away from the frame clips and backplane edges.
+<IllustratedStep number={2} title="Position the pull tabs">
 
-## Add the passepartout
+Place the display face down in its matching fixture with the protective film in place. Before removing the adhesive liners, lay out the pull tabs in the orientation for **the model you are assembling**. The tab layout can differ between OpenPaper 7 and OpenPaper L.
 
-1. Clean the display edges and passepartout.
-2. Add two strips of red tape to the top and bottom of the PCB.
-3. Use the alignment lines on the display to center the passepartout.
-4. Press only on the taped areas.
+Check that each free end will still be reachable after the PCB is in place. Keep it clear of the flex cable and the red corner of the display tape.
 
-## Close the frame
+</IllustratedStep>
 
-1. Take the frame apart and clean both sides of the glass.
-2. Put in the glass.
-3. Add the display, PCB, and passepartout as one module.
-4. Add the spacers.
-5. Put on the backplane without trapping a cable.
-6. Close all spring clips or turn buttons. They should sit straight.
-7. Add the battery cover.
+<IllustratedStep number={3} title="Attach the PCB and connect the display">
 
-Before moving on, check the front for dust, fingerprints, uneven borders, or visible tape. Nothing inside the frame should move when you gently turn it over.
+Follow the [display and PCB instructions](/manufacturing/pcb-montage) to bond the board in the fixture. Insert the flex cable straight into its connector, check the alignment marks, and close the connector lock. Handle the panel by its edges and keep pressure off the active display area.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Align the passepartout">
+
+Clean the display edges and remove any loose fibers from the passepartout. Remove the protective film and tape liners just before fitting the mat. Use the display alignment lines to center the opening, then lower the mat into place and press gently on the taped edges. Check for an even border on all four sides. See [Passepartout](/manufacturing/passepartout).
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Place the display assembly in the frame">
+
+Lay the frame face down on the padded surface. Clean both sides of the glass, seat it in the frame, and lower the display assembly in with the passepartout facing the glass. The PCB and battery holders should now face you.
+
+</IllustratedStep>
+
+<IllustratedStep number={6} title="Fit the spacers and battery compartment">
+
+On **OpenPaper 7**, fit the upper spacer rail and the lower rail with its USB-C opening aligned with the connector. On **OpenPaper L**, fit the corner spacers and align the separate USB-C support with the connector.
+
+Fit the printed battery compartment around the holders on the PCB. Check that the flex cable is clear of the spacers.
+
+</IllustratedStep>
+
+<IllustratedStep number={7} title="Close the back of the frame">
+
+Lower the matching backplane over the assembly. Align its battery and USB-C openings before fastening the frame clips. Check that the backplane lies flat and the flex cable is clear of its edges. Close the clips, then fit the battery cover and check that its latch engages.
+
+</IllustratedStep>
+
+<IllustratedStep number={8} title="Check the finished assembly">
+
+Gently turn the frame over. Check the glass for dust and fingerprints, and check that the border is even and all tape is out of sight. The assembly should stay in position as you turn it. Continue to [Flash and Test](/manufacturing/firmware-testing).
+
+</IllustratedStep>
