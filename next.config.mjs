@@ -9,13 +9,13 @@ const nextConfig = {
       { source: "/panels/dke-13-3-inch/farbuebergaenge.md", destination: "/panels/dke-13-3-inch/colour-transitions.md", permanent: true },
       { source: "/panels/transition-atlas/messzeiten.csv", destination: "/panels/transition-atlas/transition-timings.csv", permanent: true },
       {
-        source: "/development/testbench",
-        destination: "/manufacturing/testbench",
+        source: "/:section(development|manufacturing)/testbench",
+        destination: "/panels/testbench",
         permanent: true,
       },
       {
-        source: "/development/testbench.md",
-        destination: "/manufacturing/testbench.md",
+        source: "/:section(development|manufacturing)/testbench.md",
+        destination: "/panels/testbench.md",
         permanent: true,
       },
     ];

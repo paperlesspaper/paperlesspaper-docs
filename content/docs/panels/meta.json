@@ -2,6 +2,7 @@
   "title": "Panels",
   "pages": [
     "overview",
+    "testbench",
     "spectra35",
     "color-calibration",
     "dke-7-inch",

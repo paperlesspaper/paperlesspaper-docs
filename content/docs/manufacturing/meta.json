@@ -10,7 +10,6 @@
     "frames",
     "assembly",
     "firmware-testing",
-    "testbench",
     "packaging"
   ]
 }
