@@ -3,6 +3,7 @@
   "pages": [
     "overview",
     "bill-of-materials",
+    "technical-drawings",
     "3d-print",
     "laser",
     "pcb-montage",
