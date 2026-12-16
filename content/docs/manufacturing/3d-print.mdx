@@ -1,6 +1,6 @@
 ---
 title: 3D Printing
-description: Print and finish the spacers and battery parts.
+description: Download and print replacement parts for OpenPaper 7 and OpenPaper L.
 ---
 
 import { PrintedPart } from "@/components/printed-part";
@@ -17,13 +17,15 @@ We use black [PETG-HF](https://eu.store.bambulab.com/de/products/petg-hf). PLA i
 - 20–30% infill
 - supports where needed
 
-Use the profile included with the model when there is one. The current OpenPaper 7 files are in the [hardware repository](https://github.com/paperlesspaper/paperlesspaper-hardware/tree/main/paper7).
+Use these settings as a starting point for individual STLs. If you open a 3MF project, keep its print settings and part orientations.
 
 ![3D printed parts](./IMG_2525.jpeg)
 
 ## Parts
 
 ### OpenPaper 7
+
+[STL files on GitHub](https://github.com/paperlesspaper/paperlesspaper-hardware/tree/main/paper7/stl) · [Battery compartment on MakerWorld](https://makerworld.com/de/models/1668788-paper-7-battery-compartment)
 
 <div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
 
@@ -51,26 +53,40 @@ Use the profile included with the model when there is one. The current OpenPaper
 
 ### OpenPaper L
 
-<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+[Download the complete plate (3MF)](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L.3mf) · [All files on GitHub](https://github.com/paperlesspaper/paperlesspaper-hardware/tree/main/paperl/print) · [MakerWorld](https://makerworld.com/de/models/3836602-openpaper-l-epaper-frame-replacement-parts#profileId-4430947)
+
+The 3MF includes **eight pieces for one 13.3-inch frame**. To print from the STLs, use four corner spacers and one of each other part. Keep the supplied orientation and enable supports only for the battery compartment and cover.
+
+<div className="my-5 grid gap-x-5 gap-y-7 sm:grid-cols-2 [&_figcaption_a]:underline [&_figcaption_a]:underline-offset-2 [&_figcaption_p+p]:mt-1">
 
 <PrintedPart name="Corner spacer" image="/manufacturing/parts/openpaper-l/corner-spacer.webp" alt="Compact upright spacer with a triangular corner profile.">
-  Print four per OpenPaper L. Press them into the sockets shown in [Display and PCB](/manufacturing/pcb-montage) to support the PCB against the backplane.
+  Press the four spacers into the sockets shown in [Display and PCB](/manufacturing/pcb-montage).
+
+  [Download corner spacer STL](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L-Corner-spacer.stl)
 </PrintedPart>
 
 <PrintedPart name="USB-C support" image="/manufacturing/parts/openpaper-l/usb-holder.webp" alt="Short oval collar on a flanged base.">
   Supports the USB-C opening in the backplane. This is a separate print on the L frame.
+
+  [Download USB-C support STL](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L-USB-C-support.stl)
 </PrintedPart>
 
 <PrintedPart name="Battery compartment" image="/manufacturing/parts/openpaper-l/battery-compartment.webp" alt="Open rectangular frame with mounting feet at the corners.">
   Surrounds the four-AA battery holder and provides the seat for the L cover.
+
+  [Download battery compartment STL](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L-Battery-compartment.stl)
 </PrintedPart>
 
 <PrintedPart name="Battery cover" image="/manufacturing/parts/openpaper-l/battery-cover.webp" alt="Square cover with a smiley face and locating tabs.">
-  Closes the L battery compartment. Fit the latch before installing the cover.
+  Print face down, then [glue the latch into its recess](#glue-the-battery-cover).
+
+  [Download battery cover STL](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L-Battery-cover.stl)
 </PrintedPart>
 
 <PrintedPart name="Battery-cover latch" image="/manufacturing/parts/openpaper-l/cover-latch.webp" alt="Small spring clip with two arms and a flat mounting face.">
   The flexible arm catches in the compartment and releases the cover when pressed.
+
+  [Download battery-cover latch STL](https://raw.githubusercontent.com/paperlesspaper/paperlesspaper-hardware/main/paperl/print/OpenPaper-L-Cover-latch.stl)
 </PrintedPart>
 
 </div>
