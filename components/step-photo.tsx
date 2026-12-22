@@ -5,10 +5,10 @@ import styles from "./illustrated-step.module.css";
 
 export type StepImage = { image: string; alt: string; incorrect?: boolean };
 
-export function StepPhoto({ image, alt, incorrect, tabIndex }: StepImage & { tabIndex?: number }) {
+export function StepPhoto({ image, alt, incorrect, tabIndex, sizes }: StepImage & { tabIndex?: number; sizes?: string }) {
   const zoomId = useId();
   const picture = (
-    <Image src={image} alt={alt} width={800} height={800} sizes="(max-width: 600px) 100vw, 360px" />
+    <Image src={image} alt={alt} width={800} height={800} sizes={sizes ?? "(max-width: 600px) 100vw, 360px"} />
   );
 
   if (!incorrect) {

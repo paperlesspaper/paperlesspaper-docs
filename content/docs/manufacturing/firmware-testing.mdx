@@ -15,45 +15,61 @@ import { IllustratedStep } from "@/components/illustrated-step";
 
 ## Connect the first module
 
-<IllustratedStep number={1} title="Prepare the deployment station">
+The screenshots show an example OpenPaper L run with a simulated device. Tap any screenshot to enlarge it.
 
-Switch on the label printer. Open Firmware Deployment on the tablet and check that its deployment Wi-Fi hotspot is active. Use a data port on the USB hub. The charging-only port cannot carry deployment data.
+<IllustratedStep number={1} title="Prepare the deployment station" image="/manufacturing/firmware-testing/choose-model.webp" alt="The Modell wählen dialog offers Paper 7 (EPD 7) and Paper L (EPD 13).">
+
+Switch on the label printer and open **Einrichten** on the tablet. At **Modell wählen**, match the model to both the PCB and the display. Choose **Paper 7** for OpenPaper 7 or **Paper L** for OpenPaper L. Similar-looking boards can accept the wrong firmware.
+
+Use a data port on the USB hub. The charging-only port cannot carry deployment data.
 
 At the prewired OpenPaper L station, the data cable and network label printer are already connected.
 
 </IllustratedStep>
 
-<IllustratedStep number={2} title="Connect the module in boot mode">
+<IllustratedStep number={2} title="Connect the module in boot mode" image="/manufacturing/firmware-testing/ports.webp" alt="The Ports nicht gefunden warning shows a missing device port and the Erneut versuchen button.">
 
 **OpenPaper 7:** Connect the flash cable to the PCB. Hold the small `BOOT` button, press and release the large `RESET` button, then release `BOOT` after another second. Connect the assembled module over USB-C.
 
 **OpenPaper L:** Hold the small `BOOT` button while plugging in the USB-C data cable, then release it. If USB-C is already connected, hold `BOOT`, press and release the large `RESET` button once, then release `BOOT`.
 
+If **Ports nicht gefunden** appears, check the data cable, repeat the boot sequence, and tap **Erneut versuchen**.
+
 </IllustratedStep>
 
 ## Deploy and label
 
-<IllustratedStep number={3} title="Select the model and start deployment">
+<IllustratedStep number={3} title="Check the settings and start deployment" slides={[
+  { image: "/manufacturing/firmware-testing/start-deploy.webp", alt: "Einrichten shows epd13, an active green Hotspot button, the serial port in the log, and Einrichtung starten.", caption: "Check the model and connection before starting." },
+  { image: "/manufacturing/firmware-testing/flash.webp", alt: "Firmware aufspielen is at 60 percent. The connected module’s serial number appears beside Gerät verbunden.", caption: "Keep the module connected while the firmware loads." },
+]}>
 
-Check that the module’s serial port appears in the log. Match the model on the tablet to both the PCB and the display on the bench. Similar-looking boards can accept the wrong firmware. Tap **Start Deploy** for the first module.
+Check that **Hotspot** is green and the module’s serial port appears in the log. Verify the model above the start button. OpenPaper 7 shows **epd7** and OpenPaper L shows **epd13**.
 
-</IllustratedStep>
-
-<IllustratedStep number={4} title="Check the hardware test results">
-
-Wait for firmware installation and the hardware test to finish. Check that flashing completed without errors, the test image is complete and correctly rotated, and the colors and refresh work. Confirm that USB-C, the buttons, and battery power work.
-
-</IllustratedStep>
-
-<IllustratedStep number={5} title="Apply the device label">
-
-Check that the printed label belongs to the module on the bench, then attach it to the PCB. Keep the OpenPaper L module connected while its shipping graphic is loading.
+Tap **Einrichtung starten** for the first module. Follow the progress bar beside **Firmware aufspielen**.
 
 </IllustratedStep>
 
-<IllustratedStep number={6} title="Finish the OpenPaper L run">
+<IllustratedStep number={4} title="Check the hardware test results" slides={[
+  { image: "/manufacturing/firmware-testing/waiting.webp", alt: "All six OpenPaper L checks are green. A yellow message says the display is refreshing and the cable must stay connected.", caption: "The test passed. The display is still refreshing." },
+  { image: "/manufacturing/firmware-testing/failed.webp", alt: "A red cross beside Gerät testen and a red BAT result identify a failed battery test.", caption: "A red BAT result means the battery test failed." },
+]}>
 
-Wait until the PCB LED stops blinking, even if the label has already printed. Check that the shipping graphic is fully drawn, then disconnect USB-C.
+Wait for flashing to finish and check the results beside **Gerät testen**. If a check turns red, set the module aside for inspection.
+
+Check that the test image is complete and correctly rotated, and that the colors and refresh work. Confirm that USB-C, the buttons, and battery power work.
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Wait for the OpenPaper L display to finish" image="/manufacturing/firmware-testing/ready.webp" alt="The green Display kann abgezogen werden message confirms the refresh is complete. Neu drucken appears beside Etikett drucken.">
+
+Keep USB-C connected while the yellow **Display-Refresh läuft – Kabel nicht abziehen** message is visible. Wait for the green **Display kann abgezogen werden** message and for the PCB LED to stop blinking. Check that the shipping graphic is fully drawn, even if the label has already printed.
+
+</IllustratedStep>
+
+<IllustratedStep number={6} title="Apply the device label" image="/manufacturing/firmware-testing/device-label.webp" alt="Sample PCB label with serial number epd13-020000000001, firmware version 2.8.4, and demo station name.">
+
+Match **Serial** on the printed label to the number beside **Gerät verbunden** on the tablet. Attach the matching label to the PCB, then disconnect USB-C.
 
 For the next OpenPaper L module in the same batch, connect it in boot mode. Deployment starts automatically.
 
@@ -71,9 +87,9 @@ Lay **OpenPaper L** modules flat in a tray or on a shelf with a sheet of foam be
 
 ## If the OpenPaper L run needs attention
 
-- **Missing or damaged label:** Use **Reprint** while the matching module is still selected.
+- **Missing or damaged label:** Tap **Neu drucken** beside **Etikett drucken** while the matching module is still selected.
 - **Red test result:** Set the module aside for inspection and continue the batch with another unit.
-- **Unresponsive deployment app:** Tap **Reset and restart now**. If the app is still unresponsive, restart the tablet.
+- **Unresponsive deployment app:** Tap **Zurücksetzen und neu starten**. If the app is still unresponsive, restart the tablet.
 
 ## EMC / EMV test
 

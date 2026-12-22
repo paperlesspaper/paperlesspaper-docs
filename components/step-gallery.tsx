@@ -7,7 +7,7 @@ import styles from "./illustrated-step.module.css";
 
 export type StepSlide = StepImage & { caption: string };
 
-export function StepGallery({ slides, title }: { slides: StepSlide[]; title: string }) {
+export function StepGallery({ slides, title, sizes }: { slides: StepSlide[]; title: string; sizes?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const id = useId();
   const [active, setActive] = useState(0);
@@ -28,7 +28,7 @@ export function StepGallery({ slides, title }: { slides: StepSlide[]; title: str
         }}
       >
         {slides.map(({ image, alt, incorrect }, index) => (
-          <StepPhoto key={image} image={image} alt={alt} incorrect={incorrect} tabIndex={active === index ? 0 : -1} />
+          <StepPhoto key={image} image={image} sizes={sizes} alt={alt} incorrect={incorrect} tabIndex={active === index ? 0 : -1} />
         ))}
       </div>
       <div className={styles.controls}>

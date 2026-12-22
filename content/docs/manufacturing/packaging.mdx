@@ -4,6 +4,7 @@ description: Choose the right packaging and pack a finished paperlesspaper devic
 ---
 
 import { IllustratedStep } from "@/components/illustrated-step";
+import { StepGallery } from "@/components/step-gallery";
 
 ## Prepare the packing station
 
@@ -19,27 +20,34 @@ Keep these materials at the packing station:
 
 ## Pack the order
 
-<IllustratedStep number={1} title="Open the order">
+The screenshots follow a sample order for two OpenPaper L frames and a USB-C cable. Tap any screenshot to enlarge it.
 
-On the packing tablet, open **Print Orders** and select a **PRIO** order first if one is waiting. Collect the shipping label from the printer. For an order with an existing label, scan it to open the order.
+<IllustratedStep number={1} title="Open the order" slides={[
+  { image: "/manufacturing/packaging/station.webp", alt: "The packing screen with Bestellungen drucken in the right column.", caption: "Open the order list on the right." },
+  { image: "/manufacturing/packaging/orders.webp", alt: "The red PRIO badge marks order 1001. Its Drucken & packen button is on the right.", caption: "Choose the PRIO order first." },
+]}>
 
-</IllustratedStep>
+On the tablet, open **Verpacken** and tap **Bestellungen drucken**. If an order is marked **PRIO**, start with that one. Tap **Drucken & packen** on its row and collect the shipping label from the printer.
 
-<IllustratedStep number={2} title="Check the order details">
-
-Check the customer, frame color, model, and quantity. Read the tablet notices for customer requests, replacements, customs, or battery restrictions, then acknowledge them.
-
-</IllustratedStep>
-
-<IllustratedStep number={3} title="Gather the packing materials">
-
-Gather the frames, ordered accessories, flyers, and the [box for the complete order](#choose-the-package). Follow the packing application’s battery instructions for the destination.
+If you already have the shipping label, scan it to open the order.
 
 </IllustratedStep>
 
-<IllustratedStep number={4} title="Scan each display">
+<IllustratedStep number={2} title="Read the order notices" image="/manufacturing/packaging/notices.webp" alt="Order 1001 has two notices for Switzerland. Leave out the batteries and add the customs label.">
 
-Scan the QR code on each display. The application advances to the next order item after every successful scan.
+Check for customer requests, replacements, customs documents, and battery restrictions. In this example, the shipment to Switzerland needs a customs label and no batteries. Read all notices before tapping **OK – VERSTANDEN**.
+
+</IllustratedStep>
+
+<IllustratedStep number={3} title="Gather the packing materials" image="/manufacturing/packaging/order-details.webp" alt="Kundendaten lists an oak frame, a black frame, and a USB-C cable. The packing list highlights the oak frame first.">
+
+Match the name and address under **Kundendaten** to the shipping label. Check the model, color, and quantity of every item. Gather the frames, accessories, flyers, and the [box for the complete order](#choose-the-package). Follow the battery instructions for the destination.
+
+</IllustratedStep>
+
+<IllustratedStep number={4} title="Scan each display" image="/manufacturing/packaging/next-display.webp" alt="The oak frame is greyed out under Bereits gepackt. Jetzt scannen now marks the black frame.">
+
+Scan the display QR code for the frame marked **JETZT SCANNEN**. After a successful scan, the frame moves to **BEREITS GEPACKT** and the next item is highlighted. Here, the oak frame is done and the black frame is next.
 
 </IllustratedStep>
 
@@ -55,9 +63,11 @@ Place the frame in the middle of the box with padding behind and around it. Any 
 
 </IllustratedStep>
 
-<IllustratedStep number={7} title="Add flyers and accessories">
+<IllustratedStep number={7} title="Add flyers and accessories" image="/manufacturing/packaging/accessory.webp" alt="Zubehör einpacken asks the packer to put one USB-C cable in the parcel and confirm it with OK – EINGEPACKT.">
 
-Add the A5 welcome flyer, A6 setup card, and any ordered accessories. Include the AAA packs for OpenPaper 7 if the order calls for them.
+When **Zubehör einpacken** appears, check the item and quantity. Put the accessory in the box, then tap **OK – EINGEPACKT**. These items have no device QR code.
+
+Add the A5 welcome flyer and A6 setup card. Include the AAA packs for OpenPaper 7 if the order calls for them.
 
 </IllustratedStep>
 
@@ -73,9 +83,12 @@ Close the box without compressing the display. Attach the shipping label to a fl
 
 </IllustratedStep>
 
-<IllustratedStep number={10} title="Scan the shipping label">
+<IllustratedStep number={10} title="Scan the shipping label" slides={[
+  { image: "/manufacturing/packaging/scan-label.webp", alt: "The yellow Bestellung abschließen prompt requests a scan of the DHL label on the outside of the parcel.", caption: "The order is still open." },
+  { image: "/manufacturing/packaging/complete.webp", alt: "A check mark and Erfolgreich gebucht confirm that the tablet accepted the shipping label.", caption: "The final scan is confirmed." },
+]}>
 
-Scan the shipping label again. The application marks the packing step as complete.
+At **Bestellung abschließen**, scan the DHL barcode on the outside of the sealed parcel. Wait for the green **Erfolgreich abgeschlossen!** message before starting the next order.
 
 </IllustratedStep>
 
@@ -134,3 +147,10 @@ When shipping a **Spectra 6 replacement panel**, attach this label to the protec
 <a href="/manufacturing/labels/spectra-6-panel-de-en.pdf?v=97e56f4" download>Download the German and English replacement panel label (PDF, 103 × 164 mm)</a>
 
 On the **Brother QL-1110NWB**, select **103 × 164 mm** and print at **100%**. The PDF already includes the rotation and a 2.8 mm shift to the left for the packing station’s printer.
+
+For a panel-only replacement, check the order note for the panel model. If the tablet lists the panel under **Zubehör einpacken**, place the protected, labelled panel in the box and tap **OK – EINGEPACKT**. No display QR scan is needed for this item.
+
+<StepGallery title="Replacement panel example" sizes="(max-width: 850px) 100vw, 850px" slides={[
+  { image: "/manufacturing/packaging/replacement-notice.webp", alt: "The replacement notice for sample order 1002 requests just the panel for an OpenPaper L.", caption: "Check which part the customer needs." },
+  { image: "/manufacturing/packaging/replacement-panel.webp", alt: "The accessory dialog lists one Spectra 6 replacement panel and the OK – EINGEPACKT button.", caption: "Confirm the panel once it is in the box." },
+]} />
