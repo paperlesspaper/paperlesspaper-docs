@@ -1,3 +1,4 @@
+import { ImageLightbox } from "./lightbox";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -9,17 +10,21 @@ type PrintedPartProps = {
 };
 
 export function PrintedPart({ name, image, alt, children }: PrintedPartProps) {
+  const caption = (
+    <>
+      <strong className="block text-base">{name}</strong>
+      {children}
+    </>
+  );
+
   return (
     <figure className="not-prose m-0">
-      <a href={image} aria-label={`Enlarge illustration of ${name}`}>
+      <ImageLightbox src={image} alt={alt} caption={caption}>
         <Image src={image} alt={alt} width={800} height={800}
           sizes="(max-width: 640px) 100vw, 350px"
           className="aspect-square w-full rounded-lg bg-white object-contain" />
-      </a>
-      <figcaption className="mt-2 text-sm leading-relaxed">
-        <strong className="block text-base">{name}</strong>
-        {children}
-      </figcaption>
+      </ImageLightbox>
+      <figcaption className="mt-2 text-sm leading-relaxed">{caption}</figcaption>
     </figure>
   );
 }

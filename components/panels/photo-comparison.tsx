@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { ImageLightbox } from "../lightbox";
 import styles from "./photo-comparison.module.css";
 
 type Photo = { src: string; label: string; alt: string };
@@ -16,8 +17,8 @@ export function PhotoComparison({ before, after, width, height }: {
   return (
     <figure className={`${styles.figure} not-prose`}>
       <figcaption className={styles.labels}>
-        <a href={before.src}>Before · {before.label}</a>
-        <a href={after.src}>After · {after.label}</a>
+        <ImageLightbox src={before.src} alt={before.alt} textLink>Before · {before.label}</ImageLightbox>
+        <ImageLightbox src={after.src} alt={after.alt} textLink>After · {after.label}</ImageLightbox>
       </figcaption>
       <div className={styles.frame} style={{ "--split": `${split}%` } as CSSProperties}>
         <img src={after.src} alt={after.alt} width={width} height={height} loading="lazy" />

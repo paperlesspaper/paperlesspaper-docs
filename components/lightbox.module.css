@@ -1,0 +1,123 @@
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.85rem;
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-background);
+  overflow: hidden;
+}
+
+.dialog::backdrop { background: #000a; }
+
+.expand,
+.close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.expand {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3125rem;
+  color: #222c;
+  background: #fffc;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .expand { transition: opacity 140ms ease; }
+}
+
+@media (hover: hover) {
+  .trigger:hover .expand { opacity: 1; }
+}
+
+.trigger:focus-visible .expand { opacity: 1; }
+
+.close {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-background);
+  border: 1px solid var(--color-fd-border);
+  box-shadow: 0 1px 5px #0002;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.close:hover { background: var(--color-fd-muted); }
+
+a.trigger {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  cursor: zoom-in;
+  border-radius: 0.5rem;
+}
+
+figure > a.trigger { width: 100%; }
+a.trigger > img { margin: 0; }
+
+td a.trigger { min-width: 4rem; }
+td .expand {
+  top: 0.125rem;
+  right: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.25rem;
+}
+
+.figure {
+  margin: 0;
+  max-width: 96vw;
+}
+
+.figure button {
+  display: block;
+  margin-inline: auto;
+  cursor: zoom-out;
+}
+
+.figure img {
+  display: block;
+  max-width: 96vw;
+  max-height: 96dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.figure:has(figcaption) img { max-height: 76dvh; }
+
+.figure figcaption {
+  max-width: min(96vw, 52rem);
+  max-height: 20dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: auto;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.figure figcaption a { text-decoration: underline; }
+
+@media (max-width: 48rem) {
+  .dialog { max-height: 100dvh; }
+  .figure, .figure img, .figure figcaption { max-width: 100vw; }
+}

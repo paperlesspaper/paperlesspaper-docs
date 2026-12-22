@@ -1,3 +1,4 @@
+import { ImageLightbox } from "../lightbox";
 import type { ReactNode } from "react";
 import styles from "./color-measurements.module.css";
 
@@ -86,7 +87,7 @@ export function PanelPhotoGallery({ children }: { children: ReactNode }) {
   return <div className={styles.photoGallery}>{children}</div>;
 }
 
-/** Link directly to the photo; measurement captures bypass image optimization. */
+/** Keep the original measurement captures in both views. */
 export function PanelPhoto({ src, alt, caption, width = 2560, height = 1440 }: {
   src: string;
   alt: string;
@@ -96,9 +97,9 @@ export function PanelPhoto({ src, alt, caption, width = 2560, height = 1440 }: {
 }) {
   return (
     <figure className={`${styles.photo} not-prose`}>
-      <a href={src} aria-label={`Open full-size image: ${alt}`}>
+      <ImageLightbox src={src} alt={alt} caption={caption}>
         <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-      </a>
+      </ImageLightbox>
       <figcaption>{caption}</figcaption>
     </figure>
   );

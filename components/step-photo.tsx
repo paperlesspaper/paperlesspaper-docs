@@ -1,38 +1,38 @@
 import Image from "next/image";
-import { X } from "lucide-react";
-import { useId } from "react";
+import { Expand, X } from "lucide-react";
+import lightbox from "./lightbox.module.css";
 import styles from "./illustrated-step.module.css";
 
 export type StepImage = { image: string; alt: string; incorrect?: boolean };
 
-export function StepPhoto({ image, alt, incorrect, tabIndex, sizes }: StepImage & { tabIndex?: number; sizes?: string }) {
-  const zoomId = useId();
-  const picture = (
-    <Image src={image} alt={alt} width={800} height={800} sizes={sizes ?? "(max-width: 600px) 100vw, 360px"} />
-  );
+type StepPhotoProps = StepImage & {
+  enlarged: boolean;
+  onClick: () => void;
+  tabIndex: number;
+  sizes?: string;
+};
 
-  if (!incorrect) {
-    return (
-      <a className={styles.photo} href={image} tabIndex={tabIndex} aria-label={`Enlarge illustration: ${alt}`}>
-        {picture}
-      </a>
-    );
-  }
-
-  const marker = <X className={styles.incorrectMark} strokeWidth={4} aria-hidden="true" />;
+export function StepPhoto({ image, alt, incorrect, enlarged, onClick, tabIndex, sizes }: StepPhotoProps) {
+  const description = incorrect ? `Incorrect example: ${alt}` : alt;
   return (
-    <>
-      <button type="button" className={styles.photo} tabIndex={tabIndex} popoverTarget={zoomId}
-        aria-label={`Enlarge incorrect example: ${alt}`}>
-        {picture}
-        {marker}
-      </button>
-      <div id={zoomId} popover="auto" className={styles.enlargedPhoto} role="dialog" aria-label="Incorrect example">
-        <button type="button" popoverTarget={zoomId} popoverTargetAction="hide" aria-label={`Close enlarged incorrect example: ${alt}`}>
-          <Image src={image} alt={alt} width={800} height={800} sizes="(max-width: 800px) 95vw, 800px" />
-          {marker}
-        </button>
-      </div>
-    </>
+    <button
+      type="button"
+      className={`${styles.photo} ${lightbox.trigger}`}
+      tabIndex={tabIndex}
+      onClick={onClick}
+      aria-haspopup={enlarged ? undefined : "dialog"}
+      aria-label={`${enlarged ? "Close" : "Enlarge"} image: ${description}`}
+    >
+      <Image
+        src={image}
+        alt={description}
+        width={800}
+        height={800}
+        unoptimized={enlarged}
+        sizes={sizes ?? "(max-width: 600px) 100vw, 360px"}
+      />
+      {!enlarged && <Expand className={lightbox.expand} aria-hidden="true" />}
+      {incorrect && <X className={styles.incorrectMark} strokeWidth={4} aria-hidden="true" />}
+    </button>
   );
 }

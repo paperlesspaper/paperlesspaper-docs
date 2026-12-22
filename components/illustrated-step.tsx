@@ -1,4 +1,4 @@
-import { StepPhoto, type StepImage } from "./step-photo";
+import type { StepImage } from "./step-photo";
 import { ImageIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StepGallery, type StepSlide } from "./step-gallery";
@@ -15,23 +15,30 @@ type IllustratedStepProps = {
 );
 
 export function IllustratedStep({ number, title, image, alt, incorrect, slides, children }: IllustratedStepProps) {
+  const photos = slides ?? (image !== undefined ? [{ image, alt, incorrect }] : []);
+  const details = (
+    <>
+      <h3 className={styles.heading}>
+        <span className={styles.number}>Step {number}</span>
+        {title}
+      </h3>
+      <div className={styles.instructions}>{children}</div>
+    </>
+  );
+
   return (
     <section className={styles.step}>
       <div className={styles.layout}>
-        <h3 className={styles.heading}>
-          <span className={styles.number}>Step {number}</span>
-          {title}
-        </h3>
-        {slides ? (
-          <StepGallery slides={slides} title={title} />
-        ) : image !== undefined ? (
-          <StepPhoto image={image} alt={alt} incorrect={incorrect} />
+        {details}
+        {photos.length ? (
+          <StepGallery slides={photos} title={`Step ${number}: ${title}`}>
+            {details}
+          </StepGallery>
         ) : (
           <div className={styles.placeholder} role="img" aria-label="Step photo coming soon">
             <ImageIcon size={34} strokeWidth={1.4} aria-hidden="true" />
           </div>
         )}
-        <div className={styles.instructions}>{children}</div>
       </div>
     </section>
   );
