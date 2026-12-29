@@ -1,0 +1,136 @@
+---
+title: Processing Returns
+description: Match a returned OpenPaper frame to its order, reset it on the returns tablet, and inspect it before storage.
+---
+
+import { IllustratedStep } from "@/components/illustrated-step";
+
+Use the returns tablet for **one frame at a time**. Keep the parcel label and the return or exchange request beside you. You’ll need the station’s USB data cable with a relay and a working Wi-Fi hotspot for the hardware test.
+
+The screenshots show a simulated OpenPaper L return. The button names match the German tablet interface. Tap a screenshot to enlarge it, then use the arrows to see the other screens for that step.
+
+## Connect the frame
+
+<IllustratedStep number={1} title="Open the returns app" slides={[
+  { image: "/manufacturing/returns/workstation.webp", alt: "The orange Retouren tile is at the top right of the Arbeitsplatz screen.", caption: "Choose Retouren on the workstation." },
+  { image: "/manufacturing/returns/sign-in.webp", alt: "The returns app offers Anmelden and Abbrechen.", caption: "Tap Anmelden to sign in." },
+]}>
+
+On **Arbeitsplatz**, tap **Retouren**. If prompted, tap **Anmelden** and complete sign-in on your phone. Check that the tablet shows your name and **Angemeldet**.
+
+</IllustratedStep>
+
+<IllustratedStep number={2} title="Connect the cable and start the return" slides={[
+  { image: "/manufacturing/returns/start.webp", alt: "The returns screen shows the device and relay ports under Bereit and a Retoure starten button.", caption: "Check both ports before starting." },
+  { image: "/manufacturing/returns/ports.webp", alt: "The Ports nicht gefunden dialog lists the missing connections and offers Erneut versuchen.", caption: "Reconnect the cable and retry detection." },
+  { image: "/manufacturing/returns/hotspot.webp", alt: "The WLAN-Hotspot inaktiv dialog offers Aktivieren on the right.", caption: "Enable the hotspot for the hardware test." },
+]}>
+
+Connect the frame to the tablet with the relay cable. If **Ports nicht gefunden** appears, check both connections and tap **Erneut versuchen**.
+
+When **Bereit** shows the device and relay ports, tap **Retoure starten**. If the tablet reports an inactive hotspot, tap **Aktivieren**.
+
+</IllustratedStep>
+
+<IllustratedStep number={3} title="Identify the frame" slides={[
+  { image: "/manufacturing/returns/identify.webp", alt: "A green dot confirms the USB connection. A yellow dot marks the device ID check in progress.", caption: "Keep the frame connected while the tablet reads its ID." },
+  { image: "/manufacturing/returns/model.webp", alt: "Gerätetyp wählen shows a MAC address and buttons for Paper 7 and Paper L.", caption: "Choose the model only if the tablet asks." },
+]}>
+
+The tablet restarts the frame and reads its device ID. If it can read only the MAC address, select **Paper 7 (EPD 7)** for OpenPaper 7 or **Paper L (EPD 13)** for OpenPaper L.
+
+If neither identifier is readable, check the USB connection before restarting the return.
+
+</IllustratedStep>
+
+## Verify the return
+
+<IllustratedStep number={4} title="Match the frame to the order" slides={[
+  { image: "/manufacturing/returns/order.webp", alt: "The order view shows a confirmed ClickUp status, a separate shop refund amount, and a support comment.", caption: "Read the comments and check the refund amount separately." },
+  { image: "/manufacturing/returns/no-order.webp", alt: "Keine Bestellung in ClickUp gefunden appears above empty customer and order fields.", caption: "No matching order. Stop and check the serial number." },
+  { image: "/manufacturing/returns/return-status.webp", alt: "A red warning says the order has no return status in ClickUp.", caption: "An unconfirmed return needs review before deactivation." },
+]}>
+
+Compare the device ID at the top with the frame label. Match **Kundendaten** and **Shop-Bestellung** to the parcel and read **Kommentare**.
+
+A green ClickUp banner can appear as soon as the order is marked **storniert**. For a refund, compare **Preis / Erstattung** with the amount due for this frame. The tablet does not issue refunds.
+
+If the order is missing, the details disagree, or the refund is unclear, tap **Abbrechen** and resolve the discrepancy with support.
+
+</IllustratedStep>
+
+<IllustratedStep number={5} title="Confirm the item and deactivate it" slides={[
+  { image: "/manufacturing/returns/deactivate.webp", alt: "The highlighted row under Bestellpositionen identifies Dieses Gerät. The yellow preview lists two linked Papers.", caption: "Find the row marked Dieses Gerät." },
+  { image: "/manufacturing/returns/partial-return.webp", alt: "A Teil-Retoure notice says only one device in a two-frame order will be processed.", caption: "For a partial return, check the individual frame." },
+  { image: "/manufacturing/returns/exchange.webp", alt: "A yellow Support-Ticket notice and the support comment indicate a possible exchange.", caption: "Use the support agreement to confirm an exchange." },
+]}>
+
+Scroll to **Bestellpositionen**. Check the serial number and frame color on the row marked **Dieses Gerät**.
+
+- **Teil-Retoure** means only this item is being processed. Leave the other frames on the order.
+- **Support-Ticket** may indicate an exchange. Check the agreed replacement in the comments before proceeding. Support arranges the replacement separately.
+
+Read the yellow preview. If the ID matches the returned frame and the requested action is clear, tap **Gerät deaktivieren**. Otherwise, tap **Abbrechen**.
+
+</IllustratedStep>
+
+<Callout type="warn" title="Cancelling the return cannot undo deactivation">
+  The tablet deactivates the device in the cloud, deletes its app record, and disconnects the listed Papers. The Papers themselves remain intact. If the connection drops after you confirm, check the device status in the admin tool before trying again.
+</Callout>
+
+## Reset and test
+
+<IllustratedStep number={6} title="Wait for the firmware update" slides={[
+  { image: "/manufacturing/returns/progress.webp", alt: "The green result confirms deactivation and the row of eight indicators shows firmware installation in progress.", caption: "Watch the progress bar above the order." },
+  { image: "/manufacturing/returns/boot-mode.webp", alt: "Boot-Modus erforderlich asks for the small BOOT button and the large RESET button.", caption: "Use the buttons if the tablet asks for boot mode." },
+  { image: "/manufacturing/returns/firmware.webp", alt: "The technical view shows Firmware aufgespielt at 45 percent and the Bestelldetails button.", caption: "Use Bestelldetails to return to the order." },
+]}>
+
+Keep USB connected. The frame enters boot mode. The tablet then clears the local settings, installs the firmware, and restarts the frame.
+
+If **Boot-Modus erforderlich** appears, hold the small `BOOT` button, press and release the large `RESET` button, then hold `BOOT` for one more second before releasing it.
+
+Tap **Protokoll ansehen** to check the log. Tap **Bestelldetails** to return to the order.
+
+</IllustratedStep>
+
+<Callout type="warn" title="Check the reset before reuse">
+  The tablet can continue after a storage erase error and still show a green **NVS** indicator. If the log reports **NVS erase failed**, or if the tablet skipped deactivation, set the frame aside. Verify the reset and the device’s app and cloud status before reuse.
+</Callout>
+
+<IllustratedStep number={7} title="Check the hardware results" slides={[
+  { image: "/manufacturing/returns/hardware.webp", alt: "The test indicators are green and Weiter zur Checkliste is available at the bottom.", caption: "Continue to the inspection after the test passes." },
+  { image: "/manufacturing/returns/test-failed.webp", alt: "The hardware test has stopped at step 8 with a red BAT result and a Fehler prüfen button.", caption: "A red BAT result indicates a failed battery test." },
+]}>
+
+Check the cloud connection (**AWS**), flash memory (**Flash**), and battery (**BAT**). OpenPaper L also checks the SD card. When **Geräteprüfung abgeschlossen** appears, tap **Weiter zur Checkliste**.
+
+If the test fails, tap **Fehler prüfen**, review the log, and set the frame aside for inspection. Deactivation may already have succeeded.
+
+</IllustratedStep>
+
+## Inspect and finish
+
+<IllustratedStep number={8} title="Inspect the frame by hand" image="/manufacturing/returns/inspection.webp" alt="The Gerät prüfen dialog shows seven fixed check marks and one confirmation button.">
+
+The check marks are reminders. Inspect each item yourself.
+
+1. Check the glass for scratches and cracks.
+2. Check the wooden frame for damage.
+3. Remove dust and residue.
+4. Check the displayed image for defects.
+5. Check the battery compartment and cover.
+6. Fit all four corner protectors.
+7. Remove the batteries.
+
+If you find damage, set the frame aside and record the issue on the return ticket.
+
+</IllustratedStep>
+
+<IllustratedStep number={9} title="Record the return" image="/manufacturing/returns/ready.webp" alt="Bereit für das nächste Gerät appears beneath Retoure starten and the eight progress indicators are clear.">
+
+After all seven checks, tap **Alles geprüft & abschließen** once. Wait for **Bereit für das nächste Gerät** before disconnecting the frame.
+
+The tablet records the return in the device history and adds a comment to the matching ClickUp ticket. Verify the comment and device status in ClickUp. The main order may still need a refund or replacement. The ready message only means the tablet can accept the next frame.
+
+</IllustratedStep>
